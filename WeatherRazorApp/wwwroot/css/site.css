@@ -1,0 +1,36 @@
+:root{
+    --primary: #0ea5e9; /* light blue */
+    --bg: #f8fbff;
+    --card: #ffffff;
+    --muted: #6c757d;
+}
+body{
+    background: linear-gradient(180deg, var(--bg), #eaf6ff);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+.about-hero{
+    background: linear-gradient(135deg,#3b82f6 0%, #06b6d4 100%);
+}
+.fade-in{ animation: fadeIn 450ms ease-in; }
+@keyframes fadeIn{ from { opacity: 0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+
+.card{ border-radius: 12px; }
+
+#cityName{ font-size:1.4rem; }
+#tempMain{ font-size:2rem; }
+
+/* Dynamic backgrounds for weather types */
+.weather-clear{ background-image: linear-gradient(180deg,#fceabb 0%, #f8b500 100%);} 
+.weather-clouds{ background-image: linear-gradient(180deg,#e6eef7 0%, #cfd8e3 100%);} 
+.weather-rain{ background-image: linear-gradient(180deg,#cfe9ff 0%, #9ec5e6 100%);} 
+.weather-snow{ background-image: linear-gradient(180deg,#f0f9ff 0%, #dbe9f7 100%);} 
+
+/* Dark mode overrides */
+body.dark{ background: linear-gradient(180deg,#0f1724, #021124); color: #e6eef7 }
+body.dark .card{ background: #072238; color: #e6eef7 }
+body.dark .navbar, body.dark footer{ background: #021124; color: #cfe6ff }
+
+.container { max-width: 960px; }
+
+/* small helpers */
+.text-capitalize{ text-transform: capitalize; }

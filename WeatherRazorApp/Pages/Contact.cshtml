@@ -1,0 +1,55 @@
+@page
+@model WeatherRazorApp.Pages.ContactModel
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2>Contact Us</h2>
+                <form id="contactForm" method="post" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input asp-for="Name" class="form-control" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" type="email" required />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea asp-for="Message" class="form-control" rows="5" required></textarea>
+                        <span asp-validation-for="Message" class="text-danger"></span>
+                    </div>
+                    <button id="sendBtn" type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+
+                <div id="contactAlert" class="mt-3 d-none alert alert-success">Message Sent Successfully!</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            // simple client-side validation
+            var name = document.querySelector('[name="Name"]').value.trim();
+            var email = document.querySelector('[name="Email"]').value.trim();
+            var message = document.querySelector('[name="Message"]').value.trim();
+            if(!name || !email || !message){
+                alert('Please fill in all fields.');
+                return;
+            }
+            document.getElementById('contactAlert').classList.remove('d-none');
+            // reset form
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+}
